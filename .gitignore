@@ -4,3 +4,13 @@
 *.log
 .DS_Store
 Thumbs.db
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+backend/src/generated/prisma
+# Local AI-agent tooling; not required by the backend app
+/backend/.agents/
+/backend/.claude/
+/backend/.windsurf/
+/backend/skills-lock.json
