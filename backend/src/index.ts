@@ -1,25 +1,13 @@
 import express from "express";
+import apiRouter from './routes/api.route.js'
 import type { Request, Response } from "express";
 import { prisma } from "./config/db.config.js";
 const app = express();
+const PORT  = 3000;
 
-app.post("/user", async (req: Request, res: Response) => {
-  const user = await prisma.user.create({
-    data: {
-      email: `dummy-user123@example.com`,
-      name: "Dummy User",
-    },
-  });
-  return res.status(201).json({
-    message:'user creted succesfully',
-    user
-  })
-});
+app.use(express.json());
 
-app.get("/users", async(req: Request, res: Response) => {
-  const users = await prisma.user.findMany()
-  return res.status(200).json(users)
-});
+app.use('/api', apiRouter);
 
 app.listen(3000, () => {
   console.log("Server is running port on : 3000");
